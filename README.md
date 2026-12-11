@@ -3,13 +3,6 @@
 Projeto de estudo que implementa um CRUD completo (**C**reate, **R**ead, **U**pdate, **D**elete) de pessoas
 (`nome`, `cpf`, `rg`, `nome da genitora`).
 
-O objetivo é **pedagógico**: mostrar, com o mínimo de ferramentas possível, como um frontend e um backend
-separados se comunicam por HTTP/JSON, e como organizar o código em camadas.
-
-**Sem frameworks.** Nada de Laravel, Symfony, React, Vue, jQuery, Bootstrap, Composer ou npm.
-Apenas Apache, PHP, JavaScript, HTML, CSS e Docker. (O `frontend/package.json` existe só para
-declarar `type: module` e o script `npm test`; não há dependências para instalar.)
-
 ---
 
 ## 1. Stack e portas
