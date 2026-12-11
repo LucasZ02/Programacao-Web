@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' http://*:8081 https://*:8081; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Cadastro de Pessoas</title>
+  <meta name="description" content="CRUD didático com frontend e backend separados, sem frameworks.">
+  <script src="./js/tema-inicial.js"></script>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__conteudo">
+      <div class="marca">
+        <span class="marca__icone" aria-hidden="true">CP</span>
+        <div>
+          <h1 class="marca__titulo">Cadastro de Pessoas</h1>
+          <p class="marca__subtitulo">Gerencie pessoas e endereços com segurança e rapidez.</p>
+        </div>
+      </div>
+      <button type="button" id="botao-tema" class="botao-tema" aria-pressed="false" aria-label="Ativar tema escuro">
+        <span class="botao-tema__icone" aria-hidden="true">☾</span>
+        <span class="botao-tema__texto">Tema escuro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="conteudo">
+    <section class="painel" aria-label="Indicadores">
+      <article class="indicador">
+        <p class="indicador__rotulo">Pessoas cadastradas</p>
+        <p id="indicador-pessoas" class="indicador__valor">—</p>
+      </article>
+      <article class="indicador">
+        <p class="indicador__rotulo">Cadastros no mês</p>
+        <p id="indicador-mes" class="indicador__valor">—</p>
+      </article>
+      <article class="indicador">
+        <p class="indicador__rotulo">Endereços</p>
+        <p id="indicador-enderecos" class="indicador__valor">—</p>
+      </article>
+      <article class="indicador">
+        <p class="indicador__rotulo">Pessoas sem endereço</p>
+        <p id="indicador-sem-endereco" class="indicador__valor">—</p>
+      </article>
+    </section>
+
+    <nav class="abas" role="tablist" aria-label="Seções do sistema">
+      <button type="button" id="aba-pessoas" class="aba" role="tab" data-aba="pessoas" aria-selected="true" aria-controls="painel-pessoas">Pessoas</button>
+      <button type="button" id="aba-enderecos" class="aba" role="tab" data-aba="enderecos" aria-selected="false" aria-controls="painel-enderecos" tabindex="-1">Endereços</button>
+    </nav>
+
+    <div id="painel-pessoas" class="secao" role="tabpanel" aria-labelledby="aba-pessoas">
+      <section class="cartao" aria-labelledby="titulo-formulario">
+        <div class="cartao__cabecalho">
+          <h2 id="titulo-formulario" class="cartao__titulo">Nova pessoa</h2>
+          <p class="cartao__descricao">Campos marcados com <span class="obrigatorio" aria-hidden="true">*</span> são obrigatórios.</p>
+        </div>
+
+        <form id="form-pessoa" class="formulario" novalidate>
+          <input type="hidden" id="pessoa-id" name="id">
+
+          <div class="grade">
+          <div class="campo">
+            <label for="nome">Nome completo <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input id="nome" name="nome" type="text" minlength="3" maxlength="120" autocomplete="name" placeholder="Ex.: Maria da Silva" aria-describedby="erro-nome" required>
+            <p class="erro-campo" id="erro-nome" data-erro-de="nome" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="cpf">CPF <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off" aria-describedby="erro-cpf" required>
+            <p class="erro-campo" id="erro-cpf" data-erro-de="cpf" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="rg">RG <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input id="rg" name="rg" type="text" minlength="4" maxlength="20" placeholder="12.345.678-9" autocomplete="off" aria-describedby="erro-rg" required>
+            <p class="erro-campo" id="erro-rg" data-erro-de="rg" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="nome_genitora">Nome da genitora <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input id="nome_genitora" name="nome_genitora" type="text" minlength="3" maxlength="120" autocomplete="off" placeholder="Ex.: Ana Lima" aria-describedby="erro-nome_genitora" required>
+            <p class="erro-campo" id="erro-nome_genitora" data-erro-de="nome_genitora" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="data_nascimento">Data de nascimento <span class="opcional">(opcional)</span></label>
+            <input id="data_nascimento" name="data_nascimento" type="date" min="1900-01-01" aria-describedby="erro-data_nascimento">
+            <p class="erro-campo" id="erro-data_nascimento" data-erro-de="data_nascimento" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone <span class="opcional">(opcional)</span></label>
+            <input id="telefone" name="telefone" type="tel" inputmode="numeric" maxlength="15" placeholder="(62) 99999-9999" autocomplete="tel" aria-describedby="erro-telefone">
+            <p class="erro-campo" id="erro-telefone" data-erro-de="telefone" role="alert" hidden></p>
+          </div>
+          <div class="campo campo--largo">
+            <label for="email">E-mail <span class="opcional">(opcional)</span></label>
+            <input id="email" name="email" type="email" maxlength="120" placeholder="nome@exemplo.com" autocomplete="email" aria-describedby="erro-email">
+            <p class="erro-campo" id="erro-email" data-erro-de="email" role="alert" hidden></p>
+          </div>
+          </div>
+
+          <div class="acoes-formulario">
+            <button type="button" id="botao-cancelar" class="botao botao--secundario" hidden>Cancelar edição</button>
+            <button type="submit" id="botao-salvar" class="botao botao--primario">Cadastrar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-listagem">
+        <div class="cartao__cabecalho cartao__cabecalho--linha">
+          <h2 id="titulo-listagem" class="cartao__titulo">Pessoas cadastradas</h2>
+          <p id="contador" class="contador"></p>
+        </div>
+
+        <div class="barra-ferramentas">
+          <div class="campo campo--busca">
+            <label for="busca" class="visualmente-oculto">Buscar</label>
+            <input type="search" id="busca" maxlength="120" placeholder="Buscar por nome, CPF, e-mail ou telefone" autocomplete="off">
+          </div>
+          <div class="barra-ferramentas__acoes">
+            <label for="por-pagina" class="rotulo-inline">Por página</label>
+            <select id="por-pagina" class="seletor-compacto">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+            <button type="button" id="botao-exportar" class="botao botao--secundario">Exportar CSV</button>
+          </div>
+        </div>
+
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="ascending"><button type="button" class="ordenacao" data-ordem="nome">Nome</button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="ordenacao" data-ordem="cpf">CPF</button></th>
+                <th scope="col">RG</th>
+                <th scope="col">Nome da genitora</th>
+                <th scope="col" aria-sort="none"><button type="button" class="ordenacao" data-ordem="data_nascimento">Nascimento</button></th>
+                <th scope="col">Telefone</th>
+                <th scope="col" aria-sort="none"><button type="button" class="ordenacao" data-ordem="criado_em">Cadastro</button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="ordenacao" data-ordem="atualizado_em">Atualização</button></th>
+                <th scope="col" class="coluna-acoes">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-tabela"></tbody>
+          </table>
+        </div>
+
+        <p id="estado-vazio" class="estado-vazio" hidden></p>
+
+        <div id="paginacao" class="paginacao" hidden>
+          <p id="paginacao-info" class="paginacao__info"></p>
+          <div class="paginacao__botoes">
+            <button type="button" id="pagina-anterior" class="botao botao--secundario botao--compacto">Anterior</button>
+            <button type="button" id="pagina-proxima" class="botao botao--secundario botao--compacto">Próxima</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="painel-enderecos" class="secao" role="tabpanel" aria-labelledby="aba-enderecos" hidden>
+      <section class="cartao" aria-labelledby="titulo-endereco">
+        <div class="cartao__cabecalho">
+          <h2 id="titulo-endereco" class="cartao__titulo">Novo endereço</h2>
+          <p class="cartao__descricao">Escolha a pessoa e preencha o endereço. Campos com <span class="obrigatorio" aria-hidden="true">*</span> são obrigatórios.</p>
+        </div>
+
+        <form id="form-endereco" class="formulario" novalidate>
+          <input type="hidden" id="endereco-id" name="id">
+
+          <div class="grade grade--tres">
+            <div class="campo campo--largo">
+              <label for="endereco-pessoa">Pessoa <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <select id="endereco-pessoa" name="pessoa" aria-describedby="erro-endereco-pessoa" required>
+                <option value="">Selecione uma pessoa</option>
+              </select>
+              <p class="erro-campo" id="erro-endereco-pessoa" data-erro-de="endereco-pessoa" role="alert" hidden></p>
+            </div>
+
+            <div class="campo">
+              <label for="endereco-tipo">Tipo <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <select id="endereco-tipo" name="tipo" aria-describedby="erro-endereco-tipo" required>
+                <option value="">Selecione</option>
+                <option value="residencial">Residencial</option>
+                <option value="comercial">Comercial</option>
+                <option value="outro">Outro</option>
+              </select>
+              <p class="erro-campo" id="erro-endereco-tipo" data-erro-de="endereco-tipo" role="alert" hidden></p>
+            </div>
+
+          <div class="campo">
+            <label for="endereco-cep">CEP <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input id="endereco-cep" name="endereco-cep" type="text" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code" aria-describedby="erro-endereco-cep" required>
+            <p class="erro-campo" id="erro-endereco-cep" data-erro-de="endereco-cep" role="alert" hidden></p>
+          </div>
+          <div class="campo campo--largo">
+            <label for="endereco-logradouro">Logradouro <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input id="endereco-logradouro" name="endereco-logradouro" type="text" minlength="3" maxlength="120" placeholder="Rua, avenida, alameda..." autocomplete="address-line1" aria-describedby="erro-endereco-logradouro" required>
+            <p class="erro-campo" id="erro-endereco-logradouro" data-erro-de="endereco-logradouro" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="endereco-numero">Número <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input id="endereco-numero" name="endereco-numero" type="text" maxlength="10" placeholder="123 ou S/N" autocomplete="off" aria-describedby="erro-endereco-numero" required>
+            <p class="erro-campo" id="erro-endereco-numero" data-erro-de="endereco-numero" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="endereco-complemento">Complemento <span class="opcional">(opcional)</span></label>
+            <input id="endereco-complemento" name="endereco-complemento" type="text" maxlength="60" placeholder="Apto, bloco, sala..." autocomplete="address-line2" aria-describedby="erro-endereco-complemento">
+            <p class="erro-campo" id="erro-endereco-complemento" data-erro-de="endereco-complemento" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="endereco-bairro">Bairro <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input id="endereco-bairro" name="endereco-bairro" type="text" minlength="2" maxlength="80" placeholder="Ex.: Setor Central" autocomplete="off" aria-describedby="erro-endereco-bairro" required>
+            <p class="erro-campo" id="erro-endereco-bairro" data-erro-de="endereco-bairro" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="endereco-cidade">Cidade <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input id="endereco-cidade" name="endereco-cidade" type="text" minlength="2" maxlength="80" placeholder="Ex.: Goiânia" autocomplete="address-level2" aria-describedby="erro-endereco-cidade" required>
+            <p class="erro-campo" id="erro-endereco-cidade" data-erro-de="endereco-cidade" role="alert" hidden></p>
+          </div>
+
+            <div class="campo">
+              <label for="endereco-uf">UF <span class="obrigatorio" aria-hidden="true">*</span></label>
+              <select id="endereco-uf" name="uf" aria-describedby="erro-endereco-uf" required>
+                <option value="">Selecione</option>
+              <option value="AC">AC</option>
+              <option value="AL">AL</option>
+              <option value="AP">AP</option>
+              <option value="AM">AM</option>
+              <option value="BA">BA</option>
+              <option value="CE">CE</option>
+              <option value="DF">DF</option>
+              <option value="ES">ES</option>
+              <option value="GO">GO</option>
+              <option value="MA">MA</option>
+              <option value="MT">MT</option>
+              <option value="MS">MS</option>
+              <option value="MG">MG</option>
+              <option value="PA">PA</option>
+              <option value="PB">PB</option>
+              <option value="PR">PR</option>
+              <option value="PE">PE</option>
+              <option value="PI">PI</option>
+              <option value="RJ">RJ</option>
+              <option value="RN">RN</option>
+              <option value="RS">RS</option>
+              <option value="RO">RO</option>
+              <option value="RR">RR</option>
+              <option value="SC">SC</option>
+              <option value="SP">SP</option>
+              <option value="SE">SE</option>
+              <option value="TO">TO</option>
+              </select>
+              <p class="erro-campo" id="erro-endereco-uf" data-erro-de="endereco-uf" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="acoes-formulario">
+            <button type="button" id="botao-cancelar-endereco" class="botao botao--secundario" hidden>Cancelar edição</button>
+            <button type="submit" id="botao-salvar-endereco" class="botao botao--primario">Cadastrar endereço</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="cartao" aria-labelledby="titulo-lista-enderecos">
+        <div class="cartao__cabecalho cartao__cabecalho--linha">
+          <h2 id="titulo-lista-enderecos" class="cartao__titulo">Endereços da pessoa</h2>
+          <p id="contador-enderecos" class="contador"></p>
+        </div>
+
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th scope="col">Tipo</th>
+                <th scope="col">Endereço</th>
+                <th scope="col">Cidade/UF</th>
+                <th scope="col">CEP</th>
+                <th scope="col" class="coluna-acoes">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="corpo-enderecos"></tbody>
+          </table>
+        </div>
+
+        <p id="enderecos-vazio" class="estado-vazio">Selecione uma pessoa para ver e cadastrar endereços.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="dialogo-confirmacao" class="dialogo" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+    <form method="dialog" class="dialogo__conteudo">
+      <h2 id="dialogo-titulo" class="dialogo__titulo">Confirmar exclusão</h2>
+      <p id="dialogo-texto" class="dialogo__texto"></p>
+      <div class="dialogo__acoes">
+        <button type="submit" value="cancelar" class="botao botao--secundario">Cancelar</button>
+        <button type="submit" value="confirmar" class="botao botao--perigo">Excluir</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="rodape">
+    Projeto didático: os dados informados aqui não devem ser usados em ambiente real.
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
