@@ -1,4 +1,4 @@
-# Cadastro de Pessoas — CRUD didático (frontend + backend separados)
+# Cadastro de Pessoas
 
 Projeto de estudo que implementa um CRUD completo (**C**reate, **R**ead, **U**pdate, **D**elete) de pessoas
 (`nome`, `cpf`, `rg`, `nome da genitora`).
