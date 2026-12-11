@@ -1,0 +1,13 @@
+backend/var/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+livro/build/*
+!livro/build/livro.pdf
